@@ -15,6 +15,15 @@
             }
         },
         {
+            "Companion Radio USB": {
+                "path": "firmware_companion_radio_usb",
+                "device": [
+                    "M5Stack Unit C6L"
+                ],
+                "default_baud": 921600
+            }
+        },
+        {
             "Repeater": {
                 "path": "firmware_repeater",
                 "device": [
