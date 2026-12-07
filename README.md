@@ -28,7 +28,7 @@ Copy the merged `.bin` file to your SD card and install via M5Launcher.
 ```bash
 git clone https://github.com/TheRealHaoLiu/MeshCore
 cd MeshCore
-git checkout main-m5stack-unit-c6l
+git checkout v1.19.0-m5stack-unit-c6l
 pio run -e m5stack_unit_c6l_companion_radio_ble -t upload
 ```
 
@@ -83,7 +83,7 @@ Each press toggles between ota_0 and ota_1.
 - Default room password: `hello`
 
 ## Links
-- [Source Code](https://github.com/TheRealHaoLiu/MeshCore/tree/main-m5stack-unit-c6l)
+- [Source Code](https://github.com/TheRealHaoLiu/MeshCore/tree/v1.19.0-m5stack-unit-c6l)
 - [MeshCore Project](https://github.com/meshcore-dev/MeshCore)
 - [M5Stack Unit C6L Docs](https://docs.m5stack.com/en/unit/Unit_C6L)
 
