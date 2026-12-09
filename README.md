@@ -45,7 +45,8 @@ cli "set wifi.pwd <password>"
 cli reboot
 ```
 
-After the reboot, `cli "get wifi.status"` and `cli "get wifi.ip"` show the connection. Then connect
+The top line of the display shows `USB Ready` with no network set, `WiFi...` while joining,
+and `WiFi <ip>` (scrolling) once joined. After the reboot, `cli "get wifi.status"` and `cli "get wifi.ip"` show the connection. Then connect
 the app or `meshcli -t <ip> -p 5000` to that address. `cli "set wifi.clear"` forgets the network.
 
 > **Note:** The WiFi port has no PIN or password: anyone on that network can use the radio.
