@@ -9,7 +9,7 @@ Pre-built MeshCore LoRa mesh firmware for [M5Stack Unit C6L](https://docs.m5stac
 | Variant | Description |
 |---------|-------------|
 | Companion Radio BLE | Connect via phone app over Bluetooth, shows PIN on display |
-| Companion Radio USB | Connect via USB serial |
+| Companion Radio USB + WiFi | Connect via USB serial, or over WiFi on TCP port 5000 once a network is set |
 | Repeater | Relay packets for mesh network |
 | Room Server | Host a chat room |
 
@@ -31,6 +31,27 @@ cd MeshCore
 git checkout v1.19.0-m5stack-unit-c6l
 pio run -e m5stack_unit_c6l_companion_radio_ble -t upload
 ```
+
+## WiFi (USB companion)
+
+The USB companion also serves the companion protocol over WiFi, on TCP port 5000, while USB
+stays available. WiFi is off until you give it a network. Connect over USB with
+[meshcore-cli](https://github.com/meshcore-dev/meshcore-cli) and run:
+
+```
+meshcli -s <serial port>   # e.g. /dev/ttyACM0 on Linux, /dev/cu.usbmodem* on macOS
+cli "set wifi.ssid <network name>"
+cli "set wifi.pwd <password>"
+cli reboot
+```
+
+After the reboot, `cli "get wifi.status"` and `cli "get wifi.ip"` show the connection. Then connect
+the app or `meshcli -t <ip> -p 5000` to that address. `cli "set wifi.clear"` forgets the network.
+
+> **Note:** The WiFi port has no PIN or password: anyone on that network can use the radio.
+> Only join a network you trust.
+
+The BLE companion has no WiFi: with WiFi added it no longer fits the app partition.
 
 ## Dual-Firmware OTA Switching
 
