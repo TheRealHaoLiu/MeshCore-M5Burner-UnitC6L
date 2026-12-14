@@ -1,6 +1,6 @@
 {
     "name": "MeshCore Unit C6L",
-    "description": "MeshCore LoRa mesh firmware for M5Stack Unit C6L with 64x48 OLED display support. Includes Companion Radio (BLE), Companion Radio (USB + WiFi), Repeater, and Room Server modes.",
+    "description": "MeshCore LoRa mesh firmware for M5Stack Unit C6L with 64x48 OLED display support. Includes Companion Radio (BLE), Companion Radio (USB + WiFi), Companion Radio (USB + WiFi + BLE, 16 MB layout), Repeater, and Room Server modes.",
     "keywords": "MeshCore,LoRa,Mesh,Radio,Repeater,Room",
     "author": "TheRealHaoLiu",
     "repository": "https://github.com/TheRealHaoLiu/MeshCore",
@@ -17,6 +17,15 @@
         {
             "Companion Radio USB + WiFi": {
                 "path": "firmware_companion_radio_usb",
+                "device": [
+                    "M5Stack Unit C6L"
+                ],
+                "default_baud": 921600
+            }
+        },
+        {
+            "Companion Radio USB + WiFi + BLE": {
+                "path": "firmware_companion_radio_usb_wifi_ble",
                 "device": [
                     "M5Stack Unit C6L"
                 ],
@@ -42,6 +51,6 @@
             }
         }
     ],
-    "version": "1.19.0-wifi",
+    "version": "1.19.0-combined",
     "framework": "PlatformIO Arduino"
 }
